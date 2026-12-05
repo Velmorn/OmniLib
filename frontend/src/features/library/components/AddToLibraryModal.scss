@@ -1,0 +1,13 @@
+.add-options-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / 62%); }
+.add-options__status-field { min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
+.add-options__status-field legend { margin-bottom: 9px; color: var(--text-muted); font-size: .9rem; }
+.add-options__statuses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 8px; }
+.add-options__status-button { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); color: var(--text-muted); cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease; }
+.add-options__status-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--bg-element); }
+.add-options__status-button:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; }
+.add-options__status-button:disabled { opacity: .55; cursor: not-allowed; }
+.add-options__status-button[aria-pressed="true"] { border-color: currentColor; background: color-mix(in srgb, currentColor 10%, var(--bg-main)); }
+.add-options__status-button--want_to_watch, .add-options__status-button--want_to_play { color: #9b7cff; }
+.add-options__status-button--in_progress { color: #30a9d8; }
+.add-options__status-button--abandoned { color: #e28a57; }
+.add-options__status-button--completed { color: #36a879; }

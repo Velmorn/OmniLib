@@ -1,0 +1,81 @@
+.edit-library-details {
+  width: min(480px, calc(100% - 32px));
+  margin: auto;
+
+  &::backdrop { background: rgb(0 0 0 / 62%); }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__wide { grid-column: 1 / -1; }
+  &__field { display: grid; gap: 6px; min-width: 0; color: var(--text-muted); font-size: .9rem; }
+  &__field-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  &__text-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent-green);
+    font: inherit;
+    font-size: .78rem;
+    cursor: pointer;
+    &:hover { text-decoration: underline; }
+  }
+
+  &__playtime, &__progress-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+  }
+
+  &__playtime { margin: 0; padding: 0; border: 0; }
+  &__playtime legend { margin-bottom: 8px; padding: 0; font-size: .9rem; }
+  &__hint { margin: 0; color: var(--text-muted); font-size: .88rem; }
+
+  &__fields input, &__fields select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font: inherit;
+  }
+
+  &__fields :disabled { opacity: .65; }
+  &__fields &__slider { padding: 0; border: 0; background: transparent; accent-color: var(--accent-green); }
+  &__slider-values { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; }
+
+  &__stepper {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    gap: 4px;
+    align-items: stretch;
+  }
+
+  &__stepper button {
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-element);
+    color: var(--text-main);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__stepper button:hover:not(:disabled) { border-color: var(--accent-green); }
+  &__stepper button:disabled { cursor: default; }
+  &__stepper input { padding-inline: 4px; appearance: textfield; text-align: center; }
+  &__stepper input::-webkit-inner-spin-button, &__stepper input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+}
