@@ -1,0 +1,45 @@
+.language-settings {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+
+  legend { margin-bottom: 8px; padding: 0; color: var(--text-muted); font-size: .9rem; }
+
+  &__option {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 10px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--bg-element);
+    color: var(--text-main);
+    cursor: pointer;
+
+    input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+    &:has(input:checked) {
+      border-color: var(--accent-green);
+      background: color-mix(in srgb, var(--accent-green) 15%, var(--bg-card));
+    }
+    &:has(input:focus-visible) { outline: 2px solid var(--accent-green); outline-offset: 2px; }
+    &:has(input:disabled) { color: var(--text-muted); cursor: default; }
+  }
+
+  &__name { flex: 1; font-size: .9rem; font-weight: 650; }
+  &__selected {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-green);
+    color: var(--text-on-accent);
+  }
+  &__availability { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; }
+}
