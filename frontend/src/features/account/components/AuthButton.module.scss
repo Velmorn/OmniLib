@@ -1,0 +1,38 @@
+.root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--bg-element);
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  margin-block: 1rem;
+  font-weight: bold;
+  transition: 0.3s;
+
+  &:disabled {
+    color: black;
+    background-color: rgb(217, 217, 217);
+  }
+
+  &:not(:disabled, .outline):hover {
+    background-color: var(--border-color);
+  }
+
+  &.outline {
+    background-color: white;
+    border: 1px solid rgb(0 0 0 / 60%);
+    color: black;
+    font-weight: normal;
+
+
+    &:not(:disabled):hover {
+      border-color: black;
+    }
+  }
+
+
+}
