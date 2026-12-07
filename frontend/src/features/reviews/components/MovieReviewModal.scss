@@ -1,0 +1,175 @@
+.movie-review-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 0 24px 80px var(--shadow-color);
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(0 0 0 / 60%);
+    backdrop-filter: blur(4px);
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid var(--border-color);
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    p {
+      overflow: hidden;
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__close {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 22px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--bg-element);
+      color: var(--text-main);
+    }
+  }
+
+  &__form {
+    display: grid;
+    gap: 10px;
+    padding: 20px 24px 24px;
+
+    label {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { margin-bottom: 9px; font-size: 13px; font-weight: 650; }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      outline: none;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 14px;
+
+      &:focus {
+        border-color: var(--accent-green);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.5;
+    }
+  }
+
+  &__spoiler-option { display: inline-flex; align-items: center; gap: 8px; justify-self: start; cursor: pointer; }
+  &__spoiler-option input { margin: 0; accent-color: var(--accent-green); }
+  &__rating-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+  &__stars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); width: min(100%, 310px); }
+
+  &__star {
+    padding: 0 1px;
+    border: 0;
+    background: transparent;
+    color: var(--border-color);
+    cursor: pointer;
+    font-size: clamp(18px, 5vw, 26px);
+    line-height: 1;
+    transition: color 120ms ease, transform 120ms ease;
+
+    &:hover, &:focus-visible { transform: scale(1.12); outline: none; }
+    &:focus-visible { filter: drop-shadow(0 0 3px var(--accent-green)); }
+    &--active { color: var(--accent-green); }
+  }
+
+  &__rating-value { color: var(--text-muted); font-size: 13px; font-weight: 650; }
+  &__clear-rating { padding: 4px 7px; border: 0; border-radius: 5px; background: transparent; color: var(--text-muted); cursor: pointer; font: inherit; font-size: 12px; }
+  &__clear-rating:hover { background: var(--bg-element); color: var(--text-main); }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+
+    > span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    > div {
+      display: flex;
+      gap: 8px;
+    }
+  }
+
+  &__cancel,
+  &__save {
+    padding: 9px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--bg-element);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__save {
+    border-color: var(--accent-green);
+    background: var(--accent-green);
+    color: var(--text-on-accent);
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--danger);
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-review-modal__header { padding: 18px 18px 14px; }
+  .movie-review-modal__form { padding: 16px 18px 18px; }
+}
