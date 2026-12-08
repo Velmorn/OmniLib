@@ -1,0 +1,26 @@
+.library-filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+
+  &__tag, &__clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-element);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  &__tag svg { flex: none; color: var(--text-muted); }
+  &__tag:hover, &__clear:hover { border-color: var(--accent-green); }
+  &__clear { color: var(--accent-green); background: transparent; }
+}

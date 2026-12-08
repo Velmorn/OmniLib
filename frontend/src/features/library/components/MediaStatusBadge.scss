@@ -1,0 +1,21 @@
+.media-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 650;
+  white-space: nowrap;
+
+  &--want_to_watch, &--want_to_play { color: #9b7cff; background: color-mix(in srgb, #9b7cff 14%, transparent); }
+  &--in_progress { color: #30a9d8; background: color-mix(in srgb, #30a9d8 14%, transparent); }
+  &--abandoned { color: #e28a57; background: color-mix(in srgb, #e28a57 14%, transparent); }
+  &--completed { color: #36a879; background: color-mix(in srgb, #36a879 14%, transparent); }
+  &--compact { padding: 4px 7px; font-size: 11px; }
+  &--filter { padding: 4px 7px; font-size: 11px; }
+  &--choice { padding: 0; border: 0; background: transparent; font-size: 13px; }
+}

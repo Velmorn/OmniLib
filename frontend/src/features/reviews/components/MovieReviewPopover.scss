@@ -1,0 +1,101 @@
+.movie-review-popover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+
+  &__trigger {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent-green);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+
+    &:hover,
+    &[aria-expanded="true"] {
+      background: var(--bg-element);
+      color: var(--text-main);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-green);
+      outline-offset: 2px;
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 9px);
+    z-index: 35;
+    display: grid;
+    gap: 12px;
+    width: min(320px, calc(100vw - 32px));
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: 0 12px 32px var(--shadow-color);
+    animation: movie-review-popover-appear 130ms ease-out;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    h4 {
+      overflow: hidden;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__rating {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent-green);
+    font-size: 13px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__body {
+    max-height: min(260px, 45vh);
+    overflow: auto;
+    color: var(--text-main);
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__no-text {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+}
+
+@keyframes movie-review-popover-appear {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-review-popover__trigger,
+  .movie-review-popover__panel { animation: none; transition: none; }
+}

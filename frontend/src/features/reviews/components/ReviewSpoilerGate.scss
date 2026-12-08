@@ -1,0 +1,26 @@
+.review-spoiler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: var(--bg-element);
+  color: var(--text-muted);
+  font-size: .8rem;
+
+  button {
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--bg-card);
+    color: var(--accent-green);
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent-green); }
+}
+
+.movie-review-card__content > .review-spoiler { margin-top: 12px; }

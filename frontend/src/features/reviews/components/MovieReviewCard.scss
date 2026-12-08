@@ -1,0 +1,140 @@
+.movie-review-card {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card);
+  overflow-wrap: anywhere;
+
+  &__header { display: flex; align-items: center; gap: 12px; }
+  &__avatar {
+    display: grid;
+    flex: 0 0 42px;
+    height: 42px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--bg-element);
+    color: var(--accent-green);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  &__avatar:hover { border-color: var(--accent-green); }
+  &__avatar img { width: 100%; height: 100%; object-fit: cover; }
+  &__artwork {
+    display: grid;
+    position: relative;
+    flex: none;
+    align-self: flex-start;
+    width: clamp(54px, 15vw, 80px);
+    aspect-ratio: 2 / 3;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--bg-element);
+    color: var(--text-muted);
+  }
+  &__artwork img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &__author { min-width: 0; }
+  &__subject { color: var(--text-main); text-decoration: none; }
+  &__subject:hover { color: var(--accent-green); text-decoration: underline; }
+  &__author time { display: block; color: var(--text-muted); font-size: .8rem; }
+  &__rating { margin-inline-start: auto; white-space: nowrap; }
+  &__actions { position: relative; margin-inline-start: auto; }
+  &__rating + &__actions { margin-inline-start: 0; }
+  &__actions summary { display: block; padding: 4px 8px; list-style: none; }
+  &__actions summary::-webkit-details-marker { display: none; }
+  &__actions .movie-actions-menu__dropdown { top: calc(100% + 4px); bottom: auto; min-width: 155px; }
+  &__inline-actions {
+    display: flex;
+    flex: none;
+    align-self: flex-start;
+    gap: 4px;
+    margin-inline-start: auto;
+
+    button {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      background: var(--bg-element);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    button:enabled:hover { color: var(--text-main); }
+    button:last-child:enabled:hover { color: var(--danger); }
+    button:disabled { opacity: .5; cursor: wait; }
+  }
+  h3, p { margin: 12px 0 0; }
+  p { line-height: 1.55; white-space: pre-wrap; }
+}
+
+.movie-review-card--with-artwork {
+  display: flex;
+  gap: clamp(10px, 2.5vw, 15px);
+  padding: clamp(10px, 2.5vw, 15px);
+  border-color: color-mix(in srgb, var(--border-color) 65%, transparent);
+  background: linear-gradient(115deg, var(--bg-card), color-mix(in srgb, var(--bg-card) 78%, var(--bg-main)));
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  &:hover, &:focus-within {
+    border-color: color-mix(in srgb, var(--accent-green) 28%, var(--border-color));
+    box-shadow: 0 3px 14px color-mix(in srgb, var(--shadow-color) 28%, transparent);
+  }
+
+  .movie-review-card__content {
+    flex: 1;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .movie-review-card__subject { font-size: clamp(1rem, 3vw, 1.16rem); }
+  .movie-review-card__metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 9px;
+    margin-top: 5px;
+  }
+  .movie-review-card__rating {
+    margin-inline-start: 0;
+    padding: 2px 7px;
+    border: 1px solid color-mix(in srgb, var(--accent-green) 18%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--accent-green) 9%, var(--bg-element));
+    font-size: .8rem;
+    font-weight: 650;
+  }
+
+  .movie-review-card__body {
+    margin-top: 10px;
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid color-mix(in srgb, var(--accent-green) 30%, var(--border-color));
+
+    h3 { margin: 0; color: var(--text-main); font-size: 1rem; font-weight: 750; }
+    p {
+      margin: 0;
+      color: color-mix(in srgb, var(--text-main) 40%, var(--text-muted));
+      line-height: 1.5;
+    }
+    h3 + * { margin-top: 4px; }
+  }
+
+  .expandable-description__toggle {
+    margin-top: 5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

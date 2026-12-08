@@ -1,0 +1,59 @@
+.columns-chart {
+  &__key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; padding: 0; list-style: none; }
+  &__key li { display: flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: .8rem; }
+  &__swatch { width: 9px; height: 9px; flex: none; border-radius: 3px; background: var(--accent-green); }
+
+  min-width: 0;
+
+  &__plot-scroll { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  &__plot {
+    display: grid;
+    grid-template-columns: repeat(var(--column-count), minmax(39px, 1fr));
+    gap: 5px;
+    margin: 0;
+    padding: 0 0 4px;
+    list-style: none;
+  }
+
+  &__plot--compact { grid-template-columns: repeat(var(--column-count), minmax(18px, 1fr)); }
+  &__plot li { display: grid; min-width: 0; gap: 7px; text-align: center; }
+  &__plot-bars {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    height: 128px;
+    padding-top: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--border-color) calc(25% - 1px) 25%);
+  }
+
+  &__column {
+    position: relative;
+    width: min(38%, 24px);
+    height: var(--bar-height);
+    border-radius: 4px 4px 0 0;
+    background: var(--bar-color, var(--accent-green));
+  }
+
+  &__column > span {
+    position: absolute;
+    inset: auto auto calc(100% + 2px) 50%;
+    transform: translateX(-50%);
+    color: var(--text-main);
+    font-size: .68rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__tick { color: var(--text-muted); font-size: .7rem; white-space: nowrap; }
+  &__plot a { text-decoration: none; }
+  &__plot a:focus-visible { outline: 2px solid var(--text-main); outline-offset: -2px; }
+  &__plot a.columns-chart__column:hover { filter: brightness(1.25); }
+  &__plot a.columns-chart__tick:hover { color: var(--accent-green); text-decoration: underline; }
+}
+
+@media (max-width: 600px) {
+  .columns-chart__plot { grid-template-columns: repeat(var(--column-count), minmax(34px, 1fr)); }
+  .columns-chart__plot--compact { grid-template-columns: repeat(var(--column-count), minmax(18px, 1fr)); }
+  a.columns-chart__tick { display: grid; min-height: 32px; place-items: center; }
+}
