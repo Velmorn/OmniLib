@@ -1,0 +1,66 @@
+.notification-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__header { flex-wrap: wrap; align-items: center; }
+  &__more { margin-top: 16px; }
+}
+
+.notification-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card);
+
+  &--unread {
+    border-inline-start: 3px solid var(--accent-green);
+  }
+
+  &__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  &__header h2 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }
+  &__header time { color: var(--text-muted); font-size: .8rem; }
+  &__header a { color: inherit; }
+  &__sender { display: flex; align-items: center; min-width: 0; gap: 10px; }
+  &__avatar,
+  &__poster {
+    display: grid;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    background: var(--bg-element);
+    color: var(--text-muted);
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__avatar { width: 38px; height: 38px; border-radius: 50%; }
+  &__poster { width: 42px; height: 60px; border-radius: 5px; }
+  &__unread { color: var(--accent-green); font-size: .78rem; }
+  &__message { margin: 12px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+  &__target {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 4px 9px 4px 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--accent-green);
+    text-decoration: none;
+  }
+  &__target:hover { border-color: var(--accent-green); }
+  &__target-title { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+  &__target-title small { color: var(--text-muted); }
+  &__target svg { flex-shrink: 0; }
+}
+
+.notification-card button, .notification-list__header button, .notification-list__more { cursor: pointer; }
+.notification-card button:disabled, .notification-list__header button:disabled, .notification-list__more:disabled {
+  opacity: .6;
+  cursor: default;
+}

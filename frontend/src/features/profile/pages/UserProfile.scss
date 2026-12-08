@@ -1,0 +1,150 @@
+.user-profile-page { min-height: 100vh; background: var(--bg-main); color: var(--text-main); }
+
+.user-profile {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 26px 0 64px;
+
+  &__hero { display: flex; align-items: center; gap: 18px; min-height: 118px; padding-bottom: 22px; border-bottom: 1px solid var(--border-color); }
+  &__avatar { display: grid; flex: 0 0 auto; place-items: center; width: 88px; height: 88px; overflow: hidden; border: 1px solid var(--border-color); border-radius: 50%; background: var(--bg-element); color: var(--accent-green); font-size: 2rem; font-weight: 700; }
+  &__avatar img { width: 100%; height: 100%; object-fit: cover; }
+  &__identity { min-width: 0; flex: 1; }
+  &__identity h1 { overflow: hidden; margin: 0 0 4px; font-size: clamp(1.35rem, 3vw, 1.75rem); text-overflow: ellipsis; }
+  &__bio { margin: 0 0 9px; color: var(--text-muted); font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  &__stats { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--text-muted); font-size: .82rem; }
+  &__stats span { display: inline-flex; align-items: center; gap: 6px; }
+  &__stats svg { color: var(--text-muted); }
+  &__joined { position: relative; }
+  &__joined time { border-radius: 3px; }
+  &__joined time:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 3px; }
+  &__joined-tooltip {
+    position: absolute;
+    z-index: 2;
+    inset-block-end: calc(100% + 5px);
+    inset-inline-start: 0;
+    visibility: hidden;
+    padding: 5px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+  &__joined:hover &__joined-tooltip,
+  &__joined:focus-within &__joined-tooltip { visibility: visible; }
+  &__edit { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; min-height: 40px; padding: 0 13px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-element); color: var(--text-main); font-size: .85rem; font-weight: 600; text-decoration: none; }
+  &__edit:hover { border-color: var(--accent-green); }
+  &__add-friend, &__relationship { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; min-height: 39px; padding: 0 12px; border: 1px solid var(--accent-green); border-radius: 8px; background: var(--accent-green); color: var(--text-on-accent); font: inherit; font-size: .82rem; font-weight: 650; }
+  &__add-friend { cursor: pointer; }
+  &__add-friend:disabled { opacity: .55; cursor: wait; }
+  &__relationship { border-color: var(--border-color); background: var(--bg-element); color: var(--text-muted); }
+  &__friend-actions { display: flex; flex: 0 0 auto; gap: 7px; }
+  &__friend-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 10px; border: 1px solid var(--accent-green); border-radius: 8px; background: var(--accent-green); color: var(--text-on-accent); font: inherit; font-size: .78rem; font-weight: 650; cursor: pointer; }
+  &__friend-actions button:disabled { opacity: .55; cursor: wait; }
+  &__friend-actions .user-profile__friend-decline { width: 38px; padding: 0; border-color: var(--border-color); background: var(--bg-element); color: var(--danger); }
+
+  &__showcase { margin-top: 24px; }
+  &__showcase h2 { margin: 0 0 10px; font-size: 1.08rem; }
+  &__favorites, &__rotation {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 12px;
+    padding: 4px 4px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  &__favorites { grid-auto-columns: clamp(110px, calc((100% - 48px) / 5), 180px); }
+  &__rotation { grid-auto-columns: min(265px, 92%); }
+  &__favorite, &__rotation > article { scroll-snap-align: start; }
+  &__favorite { display: grid; align-content: start; gap: 5px; min-width: 0; color: inherit; text-decoration: none; }
+  &__favorite .user-profile__media-image { width: 100%; height: auto; aspect-ratio: 2 / 3; border: 1px solid var(--border-color); border-radius: 9px; }
+  &__favorite:hover .user-profile__media-image { border-color: var(--accent-green); }
+  &__favorite strong { overflow: hidden; font-size: .86rem; white-space: nowrap; text-overflow: ellipsis; }
+  &__reviews { display: grid; gap: 12px; max-width: 820px; }
+
+  &__tabs { display: flex; gap: 5px; margin: 20px 0 24px; overflow-x: auto; border-bottom: 1px solid var(--border-color); }
+  &__tabs button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; min-height: 42px; padding: 0 13px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-muted); font: inherit; font-size: .87rem; cursor: pointer; }
+  &__tabs button:hover { color: var(--text-main); }
+  &__tabs button.is-active { border-bottom-color: var(--accent-green); color: var(--text-main); }
+  &__tabs button > span { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px; background: var(--bg-element); color: var(--text-muted); font-size: .72rem; }
+
+  &__media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 12px; }
+  &__media-card { display: flex; gap: 6px; align-items: center; min-width: 0; padding: 10px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-card); color: var(--text-main); transition: border-color 140ms ease, transform 140ms ease; }
+  &__media-card:hover { border-color: var(--accent-green); transform: translateY(-2px); }
+  &__media-link { display: flex; align-items: center; flex: 1; min-width: 0; gap: 10px; color: inherit; text-decoration: none; }
+  &__media-image { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 66px; border-radius: 6px; background: var(--bg-element); object-fit: cover; }
+  &__media-placeholder { color: var(--text-muted); }
+  &__media-copy { display: grid; min-width: 0; gap: 4px; }
+  &__media-copy small { color: var(--text-muted); font-size: .7rem; }
+  &__media-copy strong { overflow: hidden; font-size: .88rem; text-overflow: ellipsis; white-space: nowrap; }
+  &__media-meta { display: grid; justify-items: end; flex: 0 0 auto; gap: 5px; }
+  &__rating { color: var(--text-main); font-size: .75rem; white-space: nowrap; }
+  &__progress { color: var(--accent-green); font-size: .75rem; font-weight: 650; }
+  &__review-trigger, &__review-dialog > header button {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-element);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  &__review-trigger:hover, &__review-dialog > header button:hover { color: var(--accent-green); border-color: var(--accent-green); }
+  &__review-dialog {
+    width: min(660px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text-main);
+  }
+  &__review-dialog::backdrop { background: rgb(0 0 0 / 62%); }
+  &__review-dialog > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  &__review-dialog h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+
+  &__empty { display: grid; justify-items: center; gap: 10px; min-height: 280px; align-content: center; padding: 30px; color: var(--text-muted); text-align: center; }
+  &__empty-icon { display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 5px; border-radius: 18px; background: var(--bg-element); color: var(--text-muted); opacity: .65; }
+  &__empty h2 { margin: 0; color: var(--text-main); font-size: 1.2rem; }
+  &__empty p { max-width: 50ch; margin: 0; font-size: .88rem; line-height: 1.5; }
+  &__empty a { margin-top: 5px; padding: 9px 13px; border-radius: 7px; background: var(--accent-green); color: var(--text-on-accent); font-size: .85rem; font-weight: 650; text-decoration: none; }
+  &__not-found { display: grid; justify-items: center; gap: 10px; min-height: 300px; align-content: center; color: var(--text-muted); text-align: center; }
+  &__not-found h1 { margin: 0; color: var(--text-main); font-size: 1.3rem; }
+  &__not-found p { margin: 0; }
+  &__not-found button { margin-top: 5px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-card); color: var(--text-main); font: inherit; cursor: pointer; }
+  &__not-found a { margin-top: 5px; color: var(--accent-green); font-weight: 650; text-decoration: none; }
+  &__notice { justify-content: flex-start; }
+  &__notice { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-muted); font-size: .82rem; }
+  &__notice button { border: 0; background: none; color: var(--accent-green); font: inherit; font-weight: 650; cursor: pointer; }
+}
+
+@media (max-width: 640px) {
+  .user-profile { width: min(100% - 28px, 1160px); padding-top: 20px; }
+  .user-profile__hero { align-items: flex-start; gap: 13px; }
+  .user-profile__avatar { width: 64px; height: 64px; font-size: 1.5rem; }
+  .user-profile__edit { gap: 6px; min-height: 34px; padding: 0 9px; font-size: .78rem; }
+  .user-profile__add-friend, .user-profile__relationship { min-height: 34px; padding: 0 9px; font-size: .74rem; }
+  .user-profile__friend-actions button { min-height: 34px; padding: 0 8px; font-size: .72rem; }
+  .user-profile__edit svg { width: 14px; }
+  .user-profile__stats { gap: 7px 12px; font-size: .75rem; }
+  .user-profile__tabs { margin: 15px 0 18px; }
+}
+
+@media (max-width: 420px) {
+  .user-profile__hero { flex-wrap: wrap; }
+  .user-profile__identity { flex-basis: calc(100% - 80px); }
+  .user-profile__edit { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-profile__media-card { transition: none; }
+  .user-profile__media-card:hover { transform: none; }
+}
