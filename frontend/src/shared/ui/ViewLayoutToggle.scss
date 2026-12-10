@@ -1,0 +1,64 @@
+.view-layout-toggle {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-card);
+
+  &__button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+
+    .view-layout-toggle__icon {
+      transition: transform 180ms ease;
+    }
+
+    &:hover {
+      background: var(--bg-element);
+      color: var(--text-main);
+    }
+
+    &:hover .view-layout-toggle__icon {
+      transform: scale(1.12);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--bg-element);
+      color: var(--accent-green);
+    }
+
+    &[aria-pressed="true"] .view-layout-toggle__icon {
+      animation: movie-view-icon-select 180ms ease-out;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-green);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@keyframes movie-view-icon-select {
+  50% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-layout-toggle__button,
+  .view-layout-toggle__icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,23 @@
+.form-validation-notice {
+  position: fixed;
+  z-index: 1201;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(380px, calc(100% - 32px));
+  margin: 0;
+  padding: 12px 15px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--border-color));
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 0 10px 30px var(--shadow-color);
+  font-size: .875rem;
+  line-height: 1.4;
+  pointer-events: none;
+
+  svg { flex: none; color: var(--danger); }
+  span { overflow-wrap: anywhere; }
+}

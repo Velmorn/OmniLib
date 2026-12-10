@@ -1,0 +1,15 @@
+.confirm-action {
+  width: min(460px, calc(100% - 32px));
+  margin: auto;
+
+  &::backdrop { background: rgb(0 0 0 / 62%); }
+  h2 { margin: 0 0 10px; font-size: 1.25rem; }
+  p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+  &__error { color: var(--danger); padding-top: 12px; }
+  .add-options__actions &__confirm {
+    border: 1px solid var(--danger);
+    background: var(--danger-bg-hover);
+    color: var(--danger);
+  }
+  .add-options__actions &__confirm:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 20%, var(--bg-card)); }
+}

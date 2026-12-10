@@ -1,0 +1,50 @@
+.loading-logo {
+  display: inline-block;
+  flex: none;
+  width: var(--loading-logo-size, 1em);
+  aspect-ratio: 1;
+  background: currentColor;
+  -webkit-mask: url("/OmniLibLogo.png") center / contain no-repeat;
+  mask: url("/OmniLibLogo.png") center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-logo { animation: loading-logo-rotate 1.3s linear infinite; }
+}
+
+@keyframes loading-logo-rotate {
+  to { transform: rotate(1turn); }
+}
+
+.logo-loader {
+  --loading-logo-size: 48px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: clamp(200px, calc(100svh - 340px), 520px);
+  padding: 16px;
+  color: var(--text-muted);
+  font-size: .875rem;
+  text-align: center;
+
+  .loading-logo { color: var(--accent-green); }
+
+  &--modal {
+    --loading-logo-size: 40px;
+
+    min-height: 160px;
+  }
+
+  &--inline {
+    --loading-logo-size: 22px;
+
+    flex-direction: row;
+    min-height: 0;
+    padding: 8px 0;
+  }
+
+  &--fullscreen { min-height: 100dvh; }
+}
